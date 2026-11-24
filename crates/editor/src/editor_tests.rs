@@ -26148,8 +26148,16 @@ async fn test_multiline_completion(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
-async fn test_completion_page_up_down_keys(cx: &mut TestAppContext) {
+async fn test_completion_menu_navigation_keys(cx: &mut TestAppContext) {
     init_test(cx, |_| {});
+    cx.update(|cx| {
+        let bindings = settings::KeymapFile::load_asset_allow_partial_failure(
+            settings::DEFAULT_KEYMAP_PATH,
+            cx,
+        )
+        .expect("default keymap should load");
+        cx.bind_keys(bindings);
+    });
     let mut cx = EditorLspTestContext::new_rust(
         lsp::ServerCapabilities {
             completion_provider: Some(lsp::CompletionOptions {
@@ -26212,6 +26220,18 @@ async fn test_completion_page_up_down_keys(cx: &mut TestAppContext) {
             panic!("expected completion menu to stay open after PageUp");
         }
     });
+
+    cx.simulate_keystroke("tab");
+    cx.assert_editor_state("variable.ˇ");
+    cx.update_editor(|editor, _, _| {
+        let menu = editor.context_menu.borrow();
+        let Some(CodeContextMenu::Completions(menu)) = menu.as_ref() else {
+            panic!("expected completion menu to stay open after Tab");
+        };
+        assert_eq!(menu.selected_item, 1);
+    });
+    cx.simulate_keystrokes("shift-tab enter");
+    cx.assert_editor_state("variable.firstˇ");
 }
 
 #[gpui::test]

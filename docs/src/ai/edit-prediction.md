@@ -62,7 +62,7 @@ Or directly via the UI through the status bar menu:
 
 On all platforms, you can accept edit predictions with `alt-tab`. On Linux and Windows, `alt-tab` is often used by the system for switching windows, so `alt-l` is also bound as a default key binding for edit predictions on those platforms.
 
-In `eager` mode, you can also use the `tab` key to accept edit predictions, unless the completion menu is open, in which case `tab` accepts LSP completions. To use `tab` to insert whitespace, you need to dismiss the prediction with {#kb editor::Cancel} before hitting `tab`.
+In `eager` mode, you can also use `tab` to accept edit predictions when the completion menu is closed. When the menu is open, `tab` and `shift-tab` navigate suggestions and `enter` accepts the highlighted suggestion. To use `tab` to insert whitespace, you need to dismiss the prediction with {#kb editor::Cancel} before hitting `tab`.
 
 {#action editor::AcceptNextWordEditPrediction} ({#kb editor::AcceptNextWordEditPrediction}) can be used to accept the current edit prediction up to the next word boundary.
 {#action editor::AcceptNextLineEditPrediction} ({#kb editor::AcceptNextLineEditPrediction}) can be used to accept the current edit prediction up to the new line boundary.
@@ -88,7 +88,7 @@ Alternatively, you can put the following in your `keymap.json`:
 ]
 ```
 
-After that, {#kb editor::ComposeCompletion} remains available for accepting LSP completions.
+After that, {#kb editor::ConfirmCompletion} remains available for accepting LSP completions.
 
 ### Keybinding Example: Always Use Alt-Tab
 

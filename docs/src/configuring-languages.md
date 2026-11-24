@@ -531,7 +531,7 @@ The {#action project_symbols::Toggle} command allows you to search for symbols (
 
 ### Code Completion
 
-Zed provides intelligent code completion suggestions as you type. You can manually trigger completion with the {#action editor::ShowCompletions} command. Use <kbd>tab|tab</kbd> or <kbd>enter|enter</kbd> to accept suggestions.
+Zed provides intelligent code completion suggestions as you type. You can manually trigger completion with the {#action editor::ShowCompletions} command. Use <kbd>tab|tab</kbd> for the next suggestion, <kbd>shift-tab|shift-tab</kbd> for the previous suggestion, and <kbd>enter|enter</kbd> to accept suggestions.
 
 ### Diagnostics
 
